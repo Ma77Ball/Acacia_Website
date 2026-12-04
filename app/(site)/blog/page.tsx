@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "../anim";
-import { BLOG_POSTS, PageHero } from "../content";
+import { PageHero } from "../content";
+import { getAllPosts } from "./posts";
 
 export const metadata: Metadata = {
   title: "Blog · Acacia Faucett",
 };
 
 export default function BlogPage() {
+  const posts = getAllPosts();
+
   return (
     <>
       <section className="band band--paper band--grid">
@@ -15,7 +18,7 @@ export default function BlogPage() {
           <PageHero
             eyebrow="Writing & travel"
             title="Blog"
-            sub="Stories from the road and reflections on culture, care, and curiosity — a work in progress."
+            sub="Stories from the road and reflections on culture, care, and curiosity. A work in progress."
           />
         </div>
       </section>
@@ -24,15 +27,17 @@ export default function BlogPage() {
         <div className="band-inner">
           <Reveal>
             <div className="blog-grid">
-              {BLOG_POSTS.map((p) => (
+              {posts.map((p) => (
                 <Link
                   key={p.slug}
                   href={`/blog/${p.slug}`}
                   className="blog-card"
                 >
                   <p className="blog-card-meta">
-                    <span className="blog-card-place">{p.place}</span>
-                    <span className="blog-card-date">{p.date}</span>
+                    {p.place && <span className="blog-card-place">{p.place}</span>}
+                    {p.dateLabel && (
+                      <span className="blog-card-date">{p.dateLabel}</span>
+                    )}
                   </p>
                   <h2 className="blog-card-title">{p.title}</h2>
                   <p className="blog-card-excerpt">{p.excerpt}</p>

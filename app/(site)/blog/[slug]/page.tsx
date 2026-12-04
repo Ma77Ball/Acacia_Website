@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Reveal } from "../../anim";
-import { BLOG_POSTS, LabelLink, ContactCta } from "../../content";
+import { LabelLink } from "../../content";
+import { getAllSlugs, getPost } from "../posts";
 
 export function generateStaticParams() {
-  return BLOG_POSTS.map((p) => ({ slug: p.slug }));
+  return getAllSlugs().map((slug) => ({ slug }));
 }
 
 export function generateMetadata({
@@ -12,11 +13,12 @@ export function generateMetadata({
 }: {
   params: { slug: string };
 }): Metadata {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+  const post = getPost(params.slug);
   return {
     title: post
       ? `${post.title} · Blog · Acacia Faucett`
       : "Blog · Acacia Faucett",
+    description: post?.excerpt,
   };
 }
 
@@ -25,19 +27,27 @@ export default function BlogPostPage({
 }: {
   params: { slug: string };
 }) {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+  const post = getPost(params.slug);
   if (!post) notFound();
+
+  const meta = [post.place, post.dateLabel].filter(Boolean).join(" · ");
 
   return (
     <>
       <section className="band band--paper band--grid">
         <div className="band-inner">
-          <div className="page-hero">
-            <p className="eyebrow">
-              {post.place} · {post.date}
-            </p>
-            <h1 className="page-title">{post.title}</h1>
-          </div>
+          <header className={`post-hero${post.image ? " post-hero--media" : ""}`}>
+            <div className="post-hero-text">
+              {meta && <p className="eyebrow">{meta}</p>}
+              <h1 className="page-title">{post.title}</h1>
+            </div>
+            {post.image && (
+              <div className="post-hero-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={post.image} alt={post.imageAlt || post.title} />
+              </div>
+            )}
+          </header>
         </div>
       </section>
 
@@ -45,11 +55,10 @@ export default function BlogPostPage({
         <div className="band-inner">
           <Reveal>
             <article className="post-body">
-              {post.body.map((para, i) => (
-                <p key={i} className="prose">
-                  {para}
-                </p>
-              ))}
+              <div
+                className="post-prose"
+                dangerouslySetInnerHTML={{ __html: post.html }}
+              />
               <div className="post-back">
                 <LabelLink href="/blog">Back to the blog</LabelLink>
               </div>
@@ -57,8 +66,6 @@ export default function BlogPostPage({
           </Reveal>
         </div>
       </section>
-
-      <ContactCta />
     </>
   );
 }
