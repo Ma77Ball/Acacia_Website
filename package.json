@@ -16,6 +16,7 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-rough-notation": "^1.0.8",
+    "resend": "^6.41.0",
     "topojson-client": "^3.1.0"
   },
   "devDependencies": {
