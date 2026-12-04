@@ -24,7 +24,7 @@ export default function Home() {
                 Caring for people, informed by culture.
               </h1>
               <p className="hero-lead">
-                Pre-med anthropologist and future medical assistant. I believe
+                Future physician assistant and anthropology student. I believe
                 place shapes who we are. These are some of the places that have
                 shaped me.
               </p>
@@ -112,8 +112,8 @@ export default function Home() {
           <Reveal>
             <h2 className="band-title">Work with me</h2>
             <p className="band-sub">
-              Open to medical-assistant and front-office roles in Orange County
-              and beyond.
+              Open to clinical, front-office, and patient-care roles in Orange
+              County and beyond.
             </p>
             <div className="label-row">
               <LabelLink href={PROFILE.resume} external>

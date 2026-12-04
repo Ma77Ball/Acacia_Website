@@ -10,12 +10,11 @@ import { Sprig } from "./Doodles";
 export const PROFILE = {
   name: "Acacia Faucett",
   tagline: "Anthropology → Medicine",
-  headline: "Anthropology student and aspiring medical assistant.",
+  headline: "Anthropology student and aspiring physician assistant (PA).",
   location: "Fountain Valley, CA",
-  // Her email is intentionally NOT shown anywhere on the public site - it is
-  // only on the résumé (given to applications/companies). The contact form
-  // forwards messages to the address below (a stand-in inbox for now).
-  formTo: "matthewball820@gmail.com",
+  // No email address is exposed on the public site - it lives only on the
+  // résumé (given to applications/companies). The contact form POSTs to the
+  // server route /api/contact, which holds the recipient server-side.
   resume: "/resume.pdf",
   blurb:
     "Studying people and cultures, and bringing that human-first lens to patient care.",
@@ -34,7 +33,7 @@ export const NAV = [
 /* ------------------------------------------------------------------ */
 export const ABOUT: string[] = [
   "I'm an anthropology student at UC Irvine, drawn to medicine through a fascination with how people live, heal, and care for one another. Studying culture taught me to listen first, to notice the context around a person, and to treat every story as evidence.",
-  "I'm working toward a role as a medical assistant, bringing years of front-office and customer-service experience, public-health coursework, and a genuinely people-first approach to care. Alongside school I volunteer with science and humanitarian projects, including mapping high-risk areas for Doctors Without Borders, and I've traveled to more than 15 countries, which shaped how I connect with people across cultures.",
+  "I'm working toward a career as a physician assistant (PA), building clinical and patient-facing experience along the way. I bring years of front-office and customer-service experience, public-health coursework, and a genuinely people-first approach to care. Alongside school I volunteer with science and humanitarian projects, including mapping high-risk areas for Doctors Without Borders, and I've traveled to more than 15 countries, which shaped how I connect with people across cultures.",
 ];
 
 /* ------------------------------------------------------------------ */
@@ -359,7 +358,8 @@ export function ContactCta() {
       <div className="band-inner band-inner--over">
         <h2 className="band-title">Let&rsquo;s talk.</h2>
         <p className="band-sub">
-          Open to medical-assistant roles, collaborations, or a simple hello.
+          Open to clinical and patient-care roles, collaborations, or a simple
+          hello.
         </p>
         <Link href="/contact" className="btn-primary">
           Contact me
