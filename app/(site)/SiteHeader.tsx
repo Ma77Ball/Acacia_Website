@@ -2,26 +2,48 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { NAV } from "./content";
-import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
-  const path = usePathname();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   return (
-    <div className="header-band">
-      <header className="site-header-inner">
-        <Link className="brand" href="/">
-          Matthew Ball
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+          Acacia<span className="brand-dot">·</span>Faucett
         </Link>
-        <nav className="nav" aria-label="Primary">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className={path === n.href ? "active" : ""}>
-              {n.label}
+
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav className={`nav ${open ? "open" : ""}`} aria-label="Primary">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={isActive(item.href) ? "active" : ""}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
             </Link>
           ))}
-          <ThemeToggle />
         </nav>
-      </header>
-    </div>
+      </div>
+    </header>
   );
 }

@@ -1,36 +1,34 @@
 import type { Metadata } from "next";
-import { Source_Serif_4 } from "next/font/google";
+import { Fraunces, Poppins } from "next/font/google";
 import "./globals.css";
+import { PROFILE } from "./(site)/content";
 
-const serif = Source_Serif_4({
+// Elegant high-contrast serif for display headlines (Vanio-style);
+// geometric sans (Poppins) for nav, labels, buttons and body.
+const display = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-serif",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Matthew Ball - CS Ph.D. @ UC Irvine",
-  description:
-    "Matthew Ball - Computer Science Ph.D. student at UC Irvine working on AI & data systems, LLM adaptation, and retrieval. Apache Texera & Spark contributor.",
+  title: `${PROFILE.name} · ${PROFILE.tagline}`,
+  description: PROFILE.headline,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={serif.variable}>
-      <body>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();",
-          }}
-        />
-        {children}
-      </body>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

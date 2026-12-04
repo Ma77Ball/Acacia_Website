@@ -1,38 +1,38 @@
-# ma77ball.com — personal website
+# Personal website
 
-A [Next.js](https://nextjs.org) site served at **https://ma77ball.com**, self-hosted
-on the homelab edge (CT107) behind Cloudflare Tunnel + Traefik.
+A [Next.js](https://nextjs.org) personal site with a warm, botanical theme and a
+sticky-sidebar layout (name + nav on the left, content on the right).
 
-## Edit your site
+## Edit the site
 
-Everything lives in `app/`:
+Almost everything is driven from **one file**:
 
-- `app/page.tsx` — the homepage content (edit text, links, sections here).
-- `app/globals.css` — styling / theme colors.
-- `app/layout.tsx` — page title, description, `<head>` metadata.
+- `app/(site)/content.tsx` — the `PROFILE` config (name, tagline, email, résumé
+  link, bio) plus the `ABOUT`, `EDUCATION`, `EXPERIENCE`, and `INVOLVEMENT` data.
+  Replace the placeholder values here and the whole site updates.
+- `app/globals.css` — theme colors (the warm-botanical palette lives in `:root`,
+  with a dark variant under `html[data-theme="dark"]`).
+- `app/layout.tsx` — fonts and the browser-tab title/description.
 
-Add pages by creating `app/<name>/page.tsx` (e.g. `app/about/page.tsx` → `/about`).
+Add the photo at `public/portrait.svg` (or swap it for a `.jpg`/`.webp` and
+update the `src` in `app/(site)/page.tsx`). Drop the résumé at `public/resume.pdf`.
 
-## Deploy
-
-Just push to `main`:
-
-```bash
-git add -A && git commit -m "update site" && git push
-```
-
-A webhook on the edge server rebuilds and restarts the site within ~1–2 minutes
-(the Docker image is rebuilt from this repo). No manual steps.
-
-## Run locally (optional)
+## Run locally
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
 ```
 
-## How it's hosted
+## Build
 
-`git push` → GitHub webhook → `https://ma77ball.com/__deploy` (HMAC-verified) →
-edge pulls this repo and runs `docker compose up -d --build` → Traefik serves the
-new container at the apex domain.
+```bash
+npm run build && npm run start
+```
+
+## Deploy
+
+The repo includes a `Dockerfile`, so it can be built and served on any host
+(Vercel, a VPS, a container platform, etc.). Point the host at this repo and run
+the standard Next.js build. (The previous owner's homelab/webhook deploy has been
+removed — set up hosting for the new domain.)

@@ -1,5 +1,5 @@
 {
-  "name": "ma77ball-website",
+  "name": "personal-website",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -8,18 +8,22 @@
     "start": "next start"
   },
   "dependencies": {
+    "d3-geo": "^3.1.2",
     "framer-motion": "^13.4.3",
     "gray-matter": "^4.0.3",
     "marked": "^18.0.14",
     "next": "14.2.35",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-rough-notation": "^1.0.8"
+    "react-rough-notation": "^1.0.8",
+    "topojson-client": "^3.1.0"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "20.14.10",
     "@types/react": "18.3.3",
     "@types/react-dom": "18.3.0",
+    "@types/topojson-client": "^3.1.5",
     "typescript": "5.5.3"
   }
 }

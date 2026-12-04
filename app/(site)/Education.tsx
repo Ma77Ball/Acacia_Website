@@ -12,14 +12,14 @@ export function Education() {
         const isOpen = open === i;
         return (
           <button
-            key={e.school}
+            key={e.school + i}
             type="button"
             className={`edu-item${isOpen ? " open" : ""}`}
             style={{ "--edu-accent": e.accent } as React.CSSProperties}
             onClick={() => setOpen(isOpen ? -1 : i)}
             aria-expanded={isOpen}
           >
-            <img className="edu-logo" src={`/logos/${e.logo}.svg`} alt={e.school} width={56} height={56} />
+            <span className="edu-dot" aria-hidden="true" />
             <div className="edu-body">
               <div className="edu-row">
                 <span className="edu-school">{e.school}</span>
