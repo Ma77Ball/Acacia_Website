@@ -28,6 +28,35 @@
   --maxw: 1140px;
 }
 
+/* Dark mode: remap the palette variables. The whole design is variable-driven,
+   so the cream surfaces become warm-dark and the ink text becomes cream, while
+   the colour-block accents (orange/sage) carry through. Applied via the
+   data-theme attribute set by the inline script in the root layout. */
+html[data-theme="dark"] {
+  --paper: #1b1915;
+  --paper-2: #262219;
+  --ink: #f2ede3;
+  --ink-soft: #cec6b7;
+  --muted: #9c9484;
+
+  --orange: #e5703f;
+  --orange-deep: #d2552b;
+  --sage: #7f9a95;
+  --sage-deep: #6c857f;
+  --gold: #d8b64e;
+  --charcoal: #141210;
+  --cream-text: #f2ede3;
+
+  --grid: rgba(242, 237, 227, 0.05);
+  --border: rgba(242, 237, 227, 0.14);
+  --shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.72);
+  color-scheme: dark;
+}
+
+html {
+  transition: background-color 0.25s ease;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -81,6 +110,10 @@ h3 {
   backdrop-filter: saturate(140%) blur(10px);
   -webkit-backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .site-header {
+  background: rgba(27, 25, 21, 0.9);
 }
 
 .site-header-inner {
@@ -170,6 +203,37 @@ h3 {
   width: 20px;
   margin: 0 auto;
   background: var(--ink);
+}
+
+.nav-cluster {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
 }
 
 @media (max-width: 760px) {

@@ -2,50 +2,84 @@
 
 import { useEffect, useState } from "react";
 
+type Theme = "light" | "dark";
+
 function SunIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.2" />
-      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
     </svg>
   );
 }
 
 function MoonIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
     </svg>
   );
 }
 
+/**
+ * Light/dark switch. The actual theme is applied to <html data-theme> by an
+ * inline script in the root layout before paint (no flash); this button just
+ * flips that attribute and remembers the choice in localStorage.
+ */
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [theme, setTheme] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setDark(document.documentElement.getAttribute("data-theme") === "dark");
+    const current =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "dark"
+        : "light";
+    setTheme(current);
+    setMounted(true);
   }, []);
 
   const toggle = () => {
-    const next = dark ? "light" : "dark";
-    setDark(!dark);
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem("theme", next);
     } catch {
-      /* ignore */
+      /* storage blocked; theme still applies for this visit */
     }
   };
 
+  const label = !mounted
+    ? "Toggle light or dark mode"
+    : theme === "dark"
+    ? "Switch to light mode"
+    : "Switch to dark mode";
+
   return (
     <button
-      className="theme-toggle"
       type="button"
+      className="theme-toggle"
       onClick={toggle}
-      aria-label={dark ? "Switch to day mode" : "Switch to night mode"}
-      title={dark ? "Day mode" : "Night mode"}
+      aria-label={label}
+      title="Light / dark"
     >
-      {dark ? <SunIcon /> : <MoonIcon />}
+      {mounted && theme === "dark" ? <SunIcon /> : <MoonIcon />}
     </button>
   );
 }
