@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
-import { Fraunces, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { PROFILE } from "./(site)/content";
 
-// Elegant high-contrast serif for display headlines (Vanio-style);
-// geometric sans (Poppins) for nav, labels, buttons and body.
-const display = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+// Fonts are self-hosted (woff2 committed under app/fonts) and loaded with
+// next/font/local, so `next build` never fetches from Google at build time -
+// a transient font fetch can no longer break a deploy. Fraunces is the variable
+// serif for display headlines (roman + italic, weight axis 400-700); Poppins is
+// the geometric sans (static 400/500/600/700) for nav, labels, buttons and body.
+const display = localFont({
+  src: [
+    { path: "./fonts/Fraunces-latin-normal.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/Fraunces-latin-italic.woff2", weight: "400 700", style: "italic" },
+  ],
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const sans = localFont({
+  src: [
+    { path: "./fonts/Poppins-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Poppins-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Poppins-latin-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Poppins-latin-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-sans",
   display: "swap",
 });
