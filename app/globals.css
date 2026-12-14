@@ -782,6 +782,16 @@ html[data-theme="dark"] .site-header {
   stroke-linejoin: round;
 }
 
+/* In dark mode the labels sit on a dark map over sage-filled countries, where
+   a --paper halo matches the background and stops backing the text. Force a
+   bright fill with a solid, slightly wider charcoal halo so each name stays
+   legible over any country, ocean, or pin behind it. */
+html[data-theme="dark"] .travel-map-svg .pin-label {
+  fill: var(--cream-text);
+  stroke: var(--charcoal);
+  stroke-width: 4.5px;
+}
+
 .travel-map-cap {
   margin-top: 16px;
   font-family: var(--font-sans);
