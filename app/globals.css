@@ -1411,7 +1411,7 @@ html[data-theme="dark"] .site-header {
   gap: 16px;
   width: 100%;
   text-align: left;
-  background: #fffdf9;
+  background: var(--paper-2);
   border: 1px solid var(--border);
   border-left: 4px solid var(--edu-accent);
   border-radius: 6px;
@@ -1630,7 +1630,7 @@ html[data-theme="dark"] .site-header {
 .field textarea {
   font: inherit;
   color: var(--ink);
-  background: #fffdf9;
+  background: var(--paper-2);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 12px 14px;
