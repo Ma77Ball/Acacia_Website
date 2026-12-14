@@ -1629,6 +1629,7 @@ html[data-theme="dark"] .site-header {
 .field input,
 .field textarea {
   font: inherit;
+  width: 100%;
   color: var(--ink);
   background: var(--paper-2);
   border: 1px solid var(--border);
