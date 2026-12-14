@@ -1,9 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static HTML export to out/ for GitHub Pages (no server); deployed by CI.
-  output: "export",
-  trailingSlash: true,
-  images: { unoptimized: true },
+  // Produces a minimal self-contained server in .next/standalone for a small Docker image.
+  output: "standalone",
   reactStrictMode: true,
 };
 

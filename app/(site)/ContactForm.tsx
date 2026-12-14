@@ -4,16 +4,10 @@ import { useState } from "react";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-// Public Web3Forms access key, inlined at build time. It is safe to expose
-// (that is how Web3Forms works); submissions are forwarded to the email the
-// key is registered to. Set it as NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY in CI.
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-
 /**
- * Contact form that submits to Web3Forms (a static form backend), which forwards
- * the message by email. No address is exposed in the page - only the public
- * access key above. This keeps the site fully static (deployable to GitHub
- * Pages). `company` is a honeypot field hidden from people but tempting to bots.
+ * Contact form that POSTs to the server route `/api/contact`, which sends the
+ * message by email via Resend. No address is exposed in the page, and the
+ * visitor does not need a local mail client. `company` is a honeypot field.
  */
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -25,49 +19,26 @@ export function ContactForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
-
-    // Honeypot: a filled "company" field means a bot; pretend success, send nothing.
-    if (company) {
-      setStatus("sent");
-      return;
-    }
-    if (!ACCESS_KEY) {
-      setStatus("error");
-      setError("The contact form is not configured yet. Please try again later.");
-      return;
-    }
-
     setStatus("sending");
+    setError("");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          name,
-          email,
-          replyto: email,
-          message,
-          from_name: "Acacia Faucett website",
-          subject: `New message from ${name || "a visitor"} on acaciafaucett.com`,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, company }),
       });
       const data = (await res.json().catch(() => ({}))) as {
-        success?: boolean;
-        message?: string;
+        ok?: boolean;
+        error?: string;
       };
-      if (res.ok && data.success) {
+      if (res.ok && data.ok) {
         setStatus("sent");
         setName("");
         setEmail("");
         setMessage("");
       } else {
         setStatus("error");
-        setError(data.message || "Something went wrong. Please try again.");
+        setError(data.error || "Something went wrong. Please try again.");
       }
     } catch {
       setStatus("error");

@@ -13,8 +13,8 @@ export const PROFILE = {
   headline: "Anthropology student and aspiring physician assistant (PA).",
   location: "Fountain Valley, CA",
   // No email address is exposed on the public site - it lives only on the
-  // résumé (given to applications/companies). The contact form submits to
-  // Web3Forms, which forwards messages to the registered inbox.
+  // résumé (given to applications/companies). The contact form POSTs to the
+  // server route /api/contact, which holds the recipient server-side.
   resume: "/resume.pdf",
   blurb:
     "Studying people and cultures, and bringing that human-first lens to patient care.",
