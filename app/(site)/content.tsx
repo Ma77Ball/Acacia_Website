@@ -136,7 +136,7 @@ export const SERVICE: Experience[] = [
     role: "iNaturalist",
     org: "Open biodiversity data",
     summary:
-      "18,500+ plant identifications and 1,100+ observations supporting open biodiversity data.",
+      "20,000+ plant identifications and 1,100+ observations supporting open biodiversity data.",
     tags: ["Fieldwork", "Data"],
   },
 ];
