@@ -34,7 +34,7 @@ export default function Home() {
             <div className="collage">
               <div className="collage-frame">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/portrait.svg" alt={PROFILE.name} />
+                <img src="/portrait.jpg" alt={PROFILE.name} />
               </div>
               <CropMarks className="collage-crop collage-crop--tr" />
               <CropMarks className="collage-crop collage-crop--bl" />
