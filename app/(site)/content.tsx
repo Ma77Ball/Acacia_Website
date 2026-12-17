@@ -169,21 +169,48 @@ export const TRAVEL = {
 /*  VISITED = country names to highlight; must match the world-atlas   */
 /*            `properties.name` (e.g. "United States of America").     */
 /*                                                                     */
-/*  PLACEHOLDER DATA - only "Home" is real. Swap the rest for Acacia's */
-/*  actual stops (add as many as you like; labels auto-place).         */
+/*  Acacia's real travels (from countries.md). PLACES = labelled pins  */
+/*  at each country's capital/representative city; VISITED = filled     */
+/*  countries, whose names MUST match the world-atlas `properties.name`.*/
+/*  Singapore has no polygon in the 110m map, so it is a pin only.      */
 /* ------------------------------------------------------------------ */
 export const PLACES: { label: string; coords: [number, number] }[] = [
   { label: "Home: Fountain Valley, CA", coords: [-117.957, 33.709] },
   { label: "Mexico", coords: [-99.13, 19.43] },
+  { label: "Belize", coords: [-88.19, 17.5] },
+  { label: "Guatemala", coords: [-90.51, 14.63] },
+  { label: "United Kingdom", coords: [-0.13, 51.51] },
+  { label: "France", coords: [2.35, 48.86] },
+  { label: "Spain", coords: [-3.7, 40.42] },
+  { label: "Switzerland", coords: [7.44, 46.95] },
   { label: "Italy", coords: [12.49, 41.9] },
-  { label: "Japan", coords: [139.69, 35.68] },
+  { label: "Greece", coords: [23.73, 37.98] },
+  { label: "Ukraine", coords: [30.52, 50.45] },
+  { label: "Nepal", coords: [85.32, 27.71] },
+  { label: "Myanmar", coords: [96.16, 16.87] },
+  { label: "Thailand", coords: [100.5, 13.75] },
+  { label: "Cambodia", coords: [104.92, 11.56] },
+  { label: "Malaysia", coords: [101.69, 3.14] },
+  { label: "Singapore", coords: [103.82, 1.35] },
 ];
 
 export const VISITED: string[] = [
   "United States of America",
   "Mexico",
+  "Belize",
+  "Guatemala",
+  "United Kingdom",
+  "France",
+  "Spain",
+  "Switzerland",
   "Italy",
-  "Japan",
+  "Greece",
+  "Ukraine",
+  "Nepal",
+  "Myanmar",
+  "Thailand",
+  "Cambodia",
+  "Malaysia",
 ];
 
 /* ------------------------------------------------------------------ */
