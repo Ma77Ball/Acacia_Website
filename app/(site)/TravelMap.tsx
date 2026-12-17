@@ -92,6 +92,14 @@ export function TravelMap() {
               role="img"
               aria-label={p.label}
               style={{ animationDelay: `${0.95 + i * 0.13}s` }}
+              // SVG paints in document order, so raise the active pin to the
+              // end of its group — its revealed label then sits above every dot.
+              onMouseEnter={(e) =>
+                e.currentTarget.parentNode?.appendChild(e.currentTarget)
+              }
+              onFocus={(e) =>
+                e.currentTarget.parentNode?.appendChild(e.currentTarget)
+              }
             >
               {/* Transparent, enlarged target so the name is easy to hover/focus. */}
               <circle cx={p.x} cy={p.y} r={15} className="pin-hit" />
