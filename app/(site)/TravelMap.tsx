@@ -88,8 +88,13 @@ export function TravelMap() {
             <g
               key={p.label}
               className="pin"
+              tabIndex={0}
+              role="img"
+              aria-label={p.label}
               style={{ animationDelay: `${0.95 + i * 0.13}s` }}
             >
+              {/* Transparent, enlarged target so the name is easy to hover/focus. */}
+              <circle cx={p.x} cy={p.y} r={15} className="pin-hit" />
               <circle cx={p.x} cy={p.y} r={8} className="pin-halo" />
               <circle cx={p.x} cy={p.y} r={3.5} className="pin-dot" />
               <text x={p.x + 10} y={p.y + 5} className="pin-label">

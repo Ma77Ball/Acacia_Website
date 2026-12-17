@@ -780,6 +780,10 @@ html[data-theme="dark"] .site-header {
   stroke: var(--paper);
   stroke-width: 3.5px;
   stroke-linejoin: round;
+  /* Hidden until the pin is hovered or focused, so the dots stay uncluttered. */
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  pointer-events: none;
 }
 
 /* In dark mode the labels sit on a dark map over sage-filled countries, where
@@ -790,6 +794,28 @@ html[data-theme="dark"] .travel-map-svg .pin-label {
   fill: var(--cream-text);
   stroke: var(--charcoal);
   stroke-width: 4.5px;
+}
+
+/* Enlarged transparent target makes each dot easy to hover/focus. */
+.travel-map-svg .pin-hit {
+  fill: transparent;
+}
+
+.travel-map-svg .pin {
+  cursor: pointer;
+  outline: none;
+}
+
+/* Reveal only the hovered/focused pin's name. */
+.travel-map-svg .pin:hover .pin-label,
+.travel-map-svg .pin:focus .pin-label,
+.travel-map-svg .pin:focus-visible .pin-label {
+  opacity: 1;
+}
+
+.travel-map-svg .pin:hover .pin-halo,
+.travel-map-svg .pin:focus .pin-halo {
+  opacity: 0.4;
 }
 
 .travel-map-cap {
