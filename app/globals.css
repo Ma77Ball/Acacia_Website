@@ -806,10 +806,8 @@ html[data-theme="dark"] .travel-map-svg .pin-label {
   outline: none;
 }
 
-/* Reveal only the hovered/focused pin's name. */
-.travel-map-svg .pin:hover .pin-label,
-.travel-map-svg .pin:focus .pin-label,
-.travel-map-svg .pin:focus-visible .pin-label {
+/* Reveal only the active pin's name (toggled from the component). */
+.travel-map-svg .pin-label--on {
   opacity: 1;
 }
 

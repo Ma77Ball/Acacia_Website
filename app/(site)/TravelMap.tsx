@@ -22,6 +22,7 @@ type Pin = { label: string; x: number; y: number };
 export function TravelMap() {
   const [countries, setCountries] = useState<Country[]>([]);
   const [pins, setPins] = useState<Pin[]>([]);
+  const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -83,6 +84,9 @@ export function TravelMap() {
           ))}
         </g>
 
+        {/* Dots only. Hovering/focusing one sets `hovered`; the names live in
+            a separate layer below so they always paint above every dot. The
+            dots never move, so their pop-in animation is never restarted. */}
         <g className="map-pins">
           {pins.map((p, i) => (
             <g
@@ -92,23 +96,30 @@ export function TravelMap() {
               role="img"
               aria-label={p.label}
               style={{ animationDelay: `${0.95 + i * 0.13}s` }}
-              // SVG paints in document order, so raise the active pin to the
-              // end of its group — its revealed label then sits above every dot.
-              onMouseEnter={(e) =>
-                e.currentTarget.parentNode?.appendChild(e.currentTarget)
-              }
-              onFocus={(e) =>
-                e.currentTarget.parentNode?.appendChild(e.currentTarget)
-              }
+              onMouseEnter={() => setHovered(i)}
+              onMouseLeave={() => setHovered((h) => (h === i ? null : h))}
+              onFocus={() => setHovered(i)}
+              onBlur={() => setHovered((h) => (h === i ? null : h))}
             >
-              {/* Transparent, enlarged target so the name is easy to hover/focus. */}
+              {/* Transparent, enlarged target so the dot is easy to hover/focus. */}
               <circle cx={p.x} cy={p.y} r={15} className="pin-hit" />
               <circle cx={p.x} cy={p.y} r={8} className="pin-halo" />
               <circle cx={p.x} cy={p.y} r={3.5} className="pin-dot" />
-              <text x={p.x + 10} y={p.y + 5} className="pin-label">
-                {p.label}
-              </text>
             </g>
+          ))}
+        </g>
+
+        {/* Label layer, painted after every dot so the active name is on top. */}
+        <g className="map-labels" aria-hidden="true">
+          {pins.map((p, i) => (
+            <text
+              key={p.label}
+              x={p.x + 10}
+              y={p.y + 5}
+              className={`pin-label${hovered === i ? " pin-label--on" : ""}`}
+            >
+              {p.label}
+            </text>
           ))}
         </g>
       </svg>
